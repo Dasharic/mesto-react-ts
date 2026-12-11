@@ -28,8 +28,9 @@ WORKDIR /app
 # Копируем только установленные пакеты из builder-стадии
 COPY --from=builder /install /usr/local
 
-# Копируем код приложения
-COPY . .
+# Копируем код приложения с правами пользователя mesto (нужно для работы SQLite в /app)
+COPY --chown=mesto:mesto . .
+RUN chown mesto:mesto /app
 
 # Переключаемся на непривилегированного пользователя
 USER mesto
